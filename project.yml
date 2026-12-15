@@ -1,0 +1,33 @@
+name: Inkstone
+options:
+  deploymentTarget:
+    iOS: '18.0'
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+targets:
+  Inkstone:
+    type: application
+    platform: iOS
+    sources: [Inkstone]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.inkstone
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: Scan documents for signing.
+  InkstoneTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [InkstoneTests]
+    dependencies:
+      - target: Inkstone
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Inkstone:
+    build:
+      targets:
+        Inkstone: all
+    test:
+      targets: [InkstoneTests]

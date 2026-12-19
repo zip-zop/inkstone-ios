@@ -1,4 +1,4 @@
-name: Inkstone
+name: PlainSign
 options:
   deploymentTarget:
     iOS: '18.0'
@@ -6,28 +6,28 @@ settings:
   base:
     SWIFT_VERSION: '6.0'
 targets:
-  Inkstone:
+  PlainSign:
     type: application
     platform: iOS
-    sources: [Inkstone]
+    sources: [PlainSign]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.inkstone
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.plainsign
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSCameraUsageDescription: Scan documents for signing.
-  InkstoneTests:
+  PlainSignTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [InkstoneTests]
+    sources: [PlainSignTests]
     dependencies:
-      - target: Inkstone
+      - target: PlainSign
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
 schemes:
-  Inkstone:
+  PlainSign:
     build:
       targets:
-        Inkstone: all
+        PlainSign: all
     test:
-      targets: [InkstoneTests]
+      targets: [PlainSignTests]

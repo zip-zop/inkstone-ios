@@ -13,7 +13,8 @@ struct ScannerView: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ controller: VNDocumentCameraViewController, context: Context) {}
     func makeCoordinator() -> Coordinator { Coordinator(self) }
-    final class Coordinator: NSObject, VNDocumentCameraViewControllerDelegate {
+    // VisionKit's delegate predates concurrency annotations; its UI callbacks run on the main thread.
+    @MainActor final class Coordinator: NSObject, @preconcurrency VNDocumentCameraViewControllerDelegate {
         let parent: ScannerView
         init(_ parent: ScannerView) { self.parent = parent }
         func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) { parent.cancel() }
